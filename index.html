@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espacio de Repaso - MOD Emergencias Toxicológicas y Ambientales</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ficde-azul-dark: #134252;
+            --ficde-azul-light: #2c5c6e;
+            --ficde-naranja: #e68161;
+            --ficde-naranja-hover: #ff9f85;
+            --tarjeta-bg: #f0f4f5;
+            --input-bg: #e2e8eb;
+            --texto-principal: #0f2d38;
+            --texto-secundario: #4a636e;
+            --verde-exito: #2e7d32;
+            --verde-bg: #c8e6c9;
+            --rojo-error: #c62828;
+            --naranja-bg: #ffe0b2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--ficde-azul-dark) 0%, #0a252e 100%);
+            min-height: 100vh;
+            color: var(--texto-principal);
+            padding: 20px;
+            background-attachment: fixed;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo-img { height: 50px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+
+        .module-tag {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-card {
+            background: var(--tarjeta-bg);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            border-bottom: 6px solid var(--ficde-naranja);
+            margin-bottom: 30px;
+        }
+
+        .welcome-title {
+            color: var(--ficde-azul-dark);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .fede-avatar-large {
+            width: 140px; height: 140px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            padding: 5px;
+            box-shadow: 0 10px 25px rgba(230, 129, 97, 0.5);
+            cursor: pointer;
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+
+        .fede-avatar-large:hover { transform: scale(1.1); }
+
+        .fede-avatar-large img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+
+        .blocks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .block-card {
+            background: var(--tarjeta-bg);
+            padding: 30px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid transparent;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .block-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--ficde-naranja);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .block-icon {
+            font-size: 3rem; margin-bottom: 15px;
+            background: rgba(19, 66, 82, 0.1);
+            width: 70px; height: 70px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; color: var(--ficde-azul-dark);
+        }
+
+        .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+
+        .block-desc { 
+            color: var(--texto-secundario); 
+            font-size: 0.9rem; 
+            line-height: 1.5; 
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .activity-screen {
+            display: none;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .activity-screen.active { display: grid; }
+
+        .tutor-sidebar {
+            background: var(--ficde-azul-light);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            position: sticky; top: 20px;
+        }
+
+        .tutor-bubble {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--ficde-azul-dark);
+            margin-top: 20px;
+            position: relative;
+            text-align: left;
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .tutor-bubble::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            border-width: 0 10px 10px;
+            border-style: solid;
+            border-color: transparent transparent rgba(255,255,255,0.95);
+            transform: translateX(-50%);
+        }
+
+        .activity-content {
+            background: var(--tarjeta-bg);
+            padding: 40px;
+            border-radius: 16px;
+            min-height: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .act-badge {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
+
+        .act-instruction { 
+            font-size: 1.1rem; 
+            color: var(--texto-secundario); 
+            margin-bottom: 30px; 
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .student-input {
+            width: 100%;
+            height: 150px;
+            padding: 20px;
+            background: var(--input-bg);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: var(--ficde-azul-dark);
+            transition: all 0.3s;
+        }
+
+        .student-input:focus { background: white; border-color: var(--ficde-naranja); outline: none; }
+
+        .fill-input {
+            border: none;
+            border-bottom: 2px solid var(--ficde-naranja);
+            background: transparent;
+            font-weight: 700;
+            color: var(--ficde-azul-dark);
+            text-align: center;
+            width: 200px;
+            font-size: 1.1rem;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 18px;
+            margin-top: 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            background: linear-gradient(90deg, var(--ficde-naranja), #ff9f85);
+            color: white;
+            box-shadow: 0 6px 20px rgba(230, 129, 97, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-action:hover { transform: translateY(-3px); }
+
+        .btn-back {
+            background: transparent;
+            color: var(--texto-secundario);
+            box-shadow: none;
+            border: 2px solid #ccc;
+            margin-top: 15px;
+        }
+
+        .btn-back:hover { background: #e0e0e0; color: var(--ficde-azul-dark); }
+
+        .traffic-row, .checklist-item {
+            background: white;
+            margin-bottom: 12px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .traffic-row:hover, .checklist-item:hover { border-color: var(--ficde-naranja); transform: translateX(5px); }
+
+        .traffic-btn {
+            width: 35px; height: 35px;
+            border-radius: 50%; border: 2px solid #ddd;
+            cursor: pointer;
+            opacity: 0.3;
+        }
+
+        .traffic-btn.active { opacity: 1; transform: scale(1.2); border-color: var(--ficde-azul-dark); }
+
+        .bg-green { background: #4CAF50; }
+
+        .bg-yellow { background: #FFC107; }
+
+        .bg-red { background: #f44336; }
+
+        .check-box {
+            width: 24px; height: 24px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .checklist-item.selected { border-color: var(--ficde-naranja); background: #fff5f0; }
+
+        .checklist-item.selected .check-box { background: var(--ficde-naranja); border-color: var(--ficde-naranja); color: white; }
+
+        .feedback-area {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            display: none;
+            animation: slideUp 0.4s;
+        }
+
+        .feedback-success { background: var(--verde-bg); color: #1b5e20; border-left: 6px solid var(--verde-exito); }
+
+        .feedback-retry { background: var(--naranja-bg); color: #bf360c; border-left: 6px solid #ef6c00; }
+
+        .feedback-fail { background: #cfd8dc; color: #37474f; border-left: 6px solid #455a64; }
+
+        #musicToggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            color: white;
+            border: none;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .activity-screen { grid-template-columns: 1fr; }
+            .tutor-sidebar { display: flex; align-items: center; gap: 20px; }
+            .fede-avatar-large { width: 80px; height: 80px; }
+            .tutor-bubble::after { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- AUDIOS MP3 -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="saludoInicial" preload="auto" src="saludoinicial.mp3"></audio>
+    <audio id="mensaje1Ejercicios" preload="auto" src="mensaje1ejercicios.mp3"></audio>
+    <audio id="mensaje2Ejercicios" preload="auto" src="mensaje2ejercicios.mp3"></audio>
+    <audio id="mensaje3Ejercicios" preload="auto" src="mensaje3ejercicios.mp3"></audio>
+    <audio id="mensaje4Ejercicios" preload="auto" src="mensaje4ejercicios.mp3"></audio>
+    <audio id="respuestaCorrecta" preload="auto" src="respuestacorrecta.mp3"></audio>
+    <audio id="primerError" preload="auto" src="primererror.mp3"></audio>
+    <audio id="segundoError" preload="auto" src="segundoerror.mp3"></audio>
+    <audio id="loLograste" preload="auto" src="lolograste.mp3"></audio>
+
+    <audio id="hoverSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.m4a"></audio>
+    <audio id="clickSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.m4a"></audio>
+    <audio id="successSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.m4a"></audio>
+
+    <button id="musicToggle" onclick="toggleMusic()">🔇</button>
+
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
+                <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
+            </div>
+            <div class="module-tag">Módulo: Emergencias Toxicológicas y Ambientales</div>
+        </header>
+
+        <div id="selectionScreen">
+            <div class="welcome-card">
+                <div class="fede-avatar-large" onclick="playAudio('saludoInicial')">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <h1 class="welcome-title">Espacio de Repaso Interactivo</h1>
+                <p style="color: var(--texto-secundario); font-size: 1.1rem;">Donde el conocimiento se convierte en acción</p>
+            </div>
+
+            <div class="blocks-grid">
+                <div class="block-card" onclick="startModule('sintesis')">
+                    <div class="block-icon">🧠</div>
+                    <div class="block-title">Síntesis</div>
+                    <div class="block-desc">Conceptos de toxicología, anatomía de la piel, clasificación de ponzoñas y fundamentos de disbarismos.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('analisis')">
+                    <div class="block-icon">🔍</div>
+                    <div class="block-title">Análisis Crítico</div>
+                    <div class="block-desc">Riesgos en el uso de antídotos, complicaciones por frío/calor y errores en el manejo de envenenamientos.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('escenarios')">
+                    <div class="block-icon">🎬</div>
+                    <div class="block-title">Escenarios</div>
+                    <div class="block-desc">Identificación de intoxicaciones en escena, casos de envenenamiento y patología ambiental real.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('practica')">
+                    <div class="block-icon">⚡</div>
+                    <div class="block-title">Práctica</div>
+                    <div class="block-desc">Protocolos de descontaminación, tratamiento de accidentes por ponzoña y técnicas de primeros auxilios.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="activityScreen" class="activity-screen">
+            <div class="tutor-sidebar">
+                <div class="fede-avatar-large" style="width: 100px; height: 100px; border-color: var(--ficde-naranja);" onclick="replayTutorMessage()">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <div style="flex:1;">
+                    <h3 style="color:var(--ficde-naranja); margin-bottom:5px;">Tutor Fede</h3>
+                    <div class="tutor-bubble" id="tutorMessage"></div>
+                </div>
+            </div>
+
+            <div class="activity-content" id="activityContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== GESTIÓN DE AUDIO MP3 =====
+        const audioFiles = {
+            saludoInicial: document.getElementById('saludoInicial'),
+            mensaje1: document.getElementById('mensaje1Ejercicios'),
+            mensaje2: document.getElementById('mensaje2Ejercicios'),
+            mensaje3: document.getElementById('mensaje3Ejercicios'),
+            mensaje4: document.getElementById('mensaje4Ejercicios'),
+            correcto: document.getElementById('respuestaCorrecta'),
+            error1: document.getElementById('primerError'),
+            error2: document.getElementById('segundoError'),
+            lolograste: document.getElementById('loLograste')
+        };
+
+        function playAudio(audioKey) {
+            if (audioFiles[audioKey]) {
+                audioFiles[audioKey].currentTime = 0;
+                audioFiles[audioKey].play().catch(err => console.log('Error al reproducir audio:', err));
+            }
+        }
+
+        const bgMusic = document.getElementById('bgMusic');
+        const clickSoundEl = document.getElementById('clickSound');
+        const successSoundEl = document.getElementById('successSound');
+        const hoverSoundEl = document.getElementById('hoverSound');
+
+        let musicOn = false;
+        let audioUnlocked = false;
+
+        function unlockAudio() {
+            if (audioUnlocked) return;
+            Object.values(audioFiles).forEach(a => {
+                a.volume = 0;
+                const p = a.play();
+                if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
+            });
+            audioUnlocked = true;
+        }
+
+        document.addEventListener('pointerdown', unlockAudio, { once: true });
+        document.addEventListener('keydown', unlockAudio, { once: true });
+
+        function toggleMusic() {
+            unlockAudio();
+            if (!musicOn) {
+                bgMusic.volume = 0.1;
+                bgMusic.play().catch(() => {});
+                document.getElementById('musicToggle').innerText = '🎵';
+            } else {
+                bgMusic.pause();
+                document.getElementById('musicToggle').innerText = '🔇';
+            }
+            musicOn = !musicOn;
+        }
+
+        function playSound(type) {
+            if (!audioUnlocked) return;
+            try {
+                if (type === 'click') { clickSoundEl.currentTime=0; clickSoundEl.volume=0.8; clickSoundEl.play().catch(()=>{}); }
+                if (type === 'success') { successSoundEl.currentTime=0; successSoundEl.volume=0.8; successSoundEl.play().catch(()=>{}); }
+                if (type === 'hover') { hoverSoundEl.currentTime=0; hoverSoundEl.volume=0.2; hoverSoundEl.play().catch(()=>{}); }
+            } catch (e) {}
+        }
+
+        function wireUiSounds() {
+            document.querySelectorAll('.block-card, .btn-action, .checklist-item, .traffic-row, .fede-avatar-large').forEach(el => {
+                if (el.dataset.sound === '1') return;
+                el.dataset.sound = '1';
+                el.addEventListener('mouseenter', () => playSound('hover'));
+                el.addEventListener('click', () => playSound('click'));
+            });
+        }
+
+        window.addEventListener('load', wireUiSounds);
+
+        // ===== NORMALIZACIÓN DE TEXTO =====
+        function normalizar(txt) {
+            return txt.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        }
+
+        // ===== ACTIVIDADES =====
+        const modules = {
+            sintesis: [
+                {
+                    type: 'text',
+                    badge: 'Ciencia de los Venenos',
+                    title: 'Concepto de Toxicología',
+                    instruction: 'Define el objeto de estudio de la toxicología y su enfoque principal.',
+                    tutor: 'Considera tanto sustancias químicas como efectos en el medio ambiente.',
+                    explanation: 'La toxicología es la <strong>ciencia</strong> que estudia los efectos <strong>nocivos</strong> producidos por <strong>agentes</strong> físicos y químicos en seres vivos.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['cienci', 'nociv', 'agent', 'estudi', 'efect', 'producid', 'fisic', 'quimic', 'ser', 'viv'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'text',
+                    badge: 'Barrera Corporal',
+                    title: 'Capas de la Piel',
+                    instruction: 'Detalla las tres capas de tejido que conforman la piel humana.',
+                    tutor: 'Menciona desde la capa más externa hasta la más interna.',
+                    explanation: 'La piel se organiza en <strong>epidermis</strong>, <strong>dermis</strong> e <strong>hipodermis</strong>, capas esenciales para la protección y regulación térmica.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['epiderm', 'derm', 'hipoderm', 'piel', 'organiz', 'cap', 'esencial', 'protecc', 'regulac', 'termic'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Fauna Ofídica',
+                    title: 'Serpientes Peligrosas en Argentina',
+                    instruction: 'Selecciona los grupos de serpientes considerados muy peligrosos para el hombre en el país.',
+                    items: [
+                        { text: 'Yararás', correct: true },
+                        { text: 'Cascabel', correct: true },
+                        { text: 'Corales', correct: true },
+                        { text: 'Boas constrictoras', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Solo 19 especies del total nacional entran en esta categoría de alta peligrosidad.',
+                    explanation: 'Las <strong>yararás</strong>, la <strong>cascabel</strong> y las <strong>corales</strong> representan las variedades de <strong>serpientes</strong> más riesgosas en Argentina.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Cambios Barométricos',
+                    title: 'Concepto de Mal de Altura',
+                    instruction: 'Explica qué define a la enfermedad por altura según los niveles de elevación.',
+                    tutor: 'Relaciona la elevación con la concentración de oxígeno disponible.',
+                    explanation: 'El mal de <strong>altura</strong> se produce por <strong>hipoxia</strong> <strong>hipobárica</strong> al ascender a elevaciones superiores a los 1.500 metros.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['altur', 'hipoxi', 'hipobaric', 'mal', 'produc', 'ascend', 'elevac', 'superior', 'metro', 'enfermedad'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: 'Síndromes Tóxicos',
+                    title: 'El Toxíndrome Colinérgico',
+                    instruction: 'Completar la frase sobre las manifestaciones del síndrome colinérgico.<br><br>El cuadro se establece por inhibidores de la ___ y presenta síntomas muscarínicos como la ___ y la ___.',
+                    blanks: ['colinesterasa', 'miosis', 'bradicardia'],
+                    tutor: 'Estos agentes afectan la unión y liberación de la acetilcolina.',
+                    explanation: 'La inhibición de la <strong>colinesterasa</strong> genera un cuadro con <strong>miosis</strong> y <strong>bradicardia</strong> por exceso de acetilcolina.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Regulación Interna',
+                    title: 'Definición de Homeostasis',
+                    instruction: 'Establece qué es la homeostasis en relación con el equilibrio térmico del cuerpo.',
+                    tutor: 'Es el estado de condiciones internas constantes a pesar de cambios externos.',
+                    explanation: 'Diversos <strong>sistemas</strong> fisiológicos interactúan para mantener condiciones <strong>estables</strong> en el organismo denominadas <strong>homeostasis</strong>.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['sistem', 'establ', 'homeostasis', 'fisiologic', 'interactu', 'manten', 'condic', 'organism', 'denomin', 'equilibri'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Intoxicación Etílica',
+                    title: 'Grados de Embriaguez',
+                    instruction: 'Identifica los niveles de alcoholemia en sangre para clasificar el grado de intoxicación.',
+                    items: [
+                        { text: 'Menor a 40 mg (Negativo)', correct: true },
+                        { text: '40 a 99 mg (Primer grado)', correct: true },
+                        { text: '100 a 149 mg (Segundo grado)', correct: true },
+                        { text: 'Mayor a 300 mg (Primer grado)', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'El tercer grado comienza a partir de los 150 mg/100 ml.',
+                    explanation: 'Los niveles de <strong>etanol</strong> en sangre determinan el <strong>grado</strong> de <strong>embriaguez</strong> y la severidad del cuadro clínico.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Venenos Ofídicos',
+                    title: 'Acción del Veneno Bothrópico',
+                    instruction: 'Describe las acciones principales del veneno de las yararás en el organismo.',
+                    tutor: 'Este veneno no produce efectos neurotóxicos primarios.',
+                    explanation: 'El veneno de yarará posee acción <strong>inflamatoria</strong>, <strong>coagulante</strong> y <strong>vasculotóxica</strong>, causando destrucción de tejidos y hemorragias.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['inflamatori', 'coagulant', 'vasculotoxic', 'venen', 'yarar', 'pose', 'accion', 'causand', 'destrucc', 'tejid'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Arácnidos de Importancia',
+                    title: 'Comparación de Géneros',
+                    instruction: 'Marca las afirmaciones correctas sobre las arañas peligrosas en Argentina.',
+                    items: [
+                        { text: 'La Loxosceles ("araña de los cuadros") se halla en casi todo el país.', color: 'green' },
+                        { text: 'La Latrodectus ("viuda negra") suele encontrarse en ámbitos rurales.', color: 'green' },
+                        { text: 'La Phoneutria ("bananera") es una araña muy mansa y lenta.', color: 'red' },
+                        { text: 'Todas las especies de arañas del mundo son letales.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Diferencia la ubicación geográfica y el comportamiento de estos géneros.',
+                    explanation: 'Los géneros <strong>Latrodectus</strong> y <strong>Loxosceles</strong> son los principales causantes de accidentes por <strong>arácnidos</strong> en el país.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Lesión por Presión',
+                    title: 'El Barotrauma Pulmonar',
+                    instruction: 'Define el barotrauma pulmonar y su causa mecánica durante el ascenso.',
+                    tutor: 'Aplica la ley de Boyle sobre el volumen de los gases.',
+                    explanation: 'La <strong>expansión</strong> del aire genera una alta <strong>presión</strong> intrapulmonar que provoca la <strong>ruptura</strong> del tejido alveolar.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['expans', 'presion', 'ruptur', 'air', 'gener', 'alt', 'intrapulmonar', 'provoc', 'tejid', 'alveolar'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                }
+            ],
+            analisis: [
+                {
+                    type: 'text',
+                    badge: 'Riesgos Farmacológicos',
+                    title: 'Contraindicaciones del Flumazenil',
+                    instruction: 'Analiza en qué casos el suministro de flumazenil puede resultar peligroso para el paciente.',
+                    tutor: 'Considera el historial de epilepsia y el estado hemodinámico actual.',
+                    explanation: 'Usar flumazenil en pacientes <strong>hipotensos</strong> o con <strong>arritmias</strong> puede desencadenar <strong>convulsiones</strong> y complicaciones graves.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['convuls', 'hipotens', 'arritmi', 'usar', 'flumazenil', 'pacient', 'pued', 'desencaden', 'complicac', 'grav'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'text',
+                    badge: 'Fisiopatología del Trauma',
+                    title: 'La Tríada de la Muerte',
+                    instruction: 'Explica por qué es vital tratar la hipotermia en pacientes traumatizados.',
+                    tutor: 'La sangre necesita una temperatura mínima para coagular correctamente.',
+                    explanation: 'La <strong>coagulopatía</strong> asociada a la <strong>acidosis</strong> es <strong>reversible</strong> si se logra el recalentamiento efectivo del paciente.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['coagulopati', 'acidosis', 'reversibl', 'asociad', 'si', 'logr', 'recalentamient', 'efectiv', 'pacient', 'hipotermi'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Complicaciones por Ejercicio',
+                    title: 'Factores de Riesgo en EHAE',
+                    instruction: 'Señala los elementos que predisponen al desarrollo de encefalopatía hiponatrémica asociada al ejercicio.',
+                    items: [
+                        { text: 'Duración mayor a 4 horas', correct: true },
+                        { text: 'Género femenino', correct: true },
+                        { text: 'Uso de AINEs', correct: true },
+                        { text: 'Consumo excesivo de bebidas isotónicas', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'La EHAE se vincula con la ingesta excesiva de agua sola y la reducción de filtración renal.',
+                    explanation: 'El <strong>género</strong> femenino y el uso de <strong>AINEs</strong> aumentan el riesgo de <strong>EHAE</strong> tras ejercicios prolongados.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Peligro en Herbicidas',
+                    title: 'El Caso del Paraquat',
+                    instruction: 'Argumenta por qué está contraindicado el uso de oxígeno en intoxicaciones por Paraquat.',
+                    tutor: 'El oxígeno acelera el daño pulmonar irreversible en este cuadro.',
+                    explanation: 'Debido a su alta <strong>toxicidad</strong> y falta de <strong>antídoto</strong>, se prohíbe el <strong>oxígeno</strong> para evitar agravar la lesión pulmonar.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['toxicidad', 'antidot', 'oxigen', 'deb', 'alt', 'falt', 'prohib', 'evit', 'agrav', 'lesion'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: 'Emergencias Térmicas',
+                    title: 'Golpe de Calor Clásico vs Esfuerzo',
+                    instruction: 'Completar la frase comparativa entre ambos cuadros.<br><br>El paciente con golpe de calor por esfuerzo presenta piel ___ y ___, a diferencia de la piel ___ del paciente clásico.',
+                    blanks: ['pálida', 'sudorosa', 'seca'],
+                    tutor: 'Observa el estado de hidratación y la respuesta de las glándulas sudoríparas.',
+                    explanation: 'El paciente por <strong>esfuerzo</strong> suele estar <strong>pálido</strong> y con sudor, mientras el <strong>clásico</strong> presenta piel <strong>seca</strong>.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Diagnóstico Diferencial',
+                    title: 'Latrodectismo vs Preeclampsia',
+                    instruction: 'Explica la similitud clínica entre el envenenamiento por viuda negra y complicaciones del embarazo.',
+                    tutor: 'Ambos cuadros pueden presentar dolor intenso y cambios tensionales.',
+                    explanation: 'Durante el <strong>embarazo</strong>, el latrodectismo genera <strong>hipertensión</strong> y dolor <strong>abdominal</strong> similares a una preeclampsia.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['hipertens', 'abdominal', 'embaraz', 'durant', 'latrodectism', 'gener', 'dolor', 'similar', 'preeclampsi', 'similitud'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Alerta en Escorpionismo',
+                    title: 'Signos de Cuadro Grave',
+                    instruction: 'Identifica los síntomas que caracterizan a una picadura de alacrán de severidad alta.',
+                    items: [
+                        { text: 'Excitación psicomotriz', correct: true },
+                        { text: 'Sialorrea precoz', correct: true },
+                        { text: 'Bradipnea', correct: true },
+                        { text: 'Únicamente dolor local', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Busca manifestaciones de compromiso neurológico y autonómico sistémico.',
+                    explanation: 'La <strong>sialorrea</strong> y la <strong>bradipnea</strong> son signos de un <strong>cuadro</strong> de escorpionismo grave que requiere antiveneno.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Neurotoxicidad Ofídica',
+                    title: 'Efecto del Veneno Micrúrico',
+                    instruction: 'Analiza el mecanismo de acción del veneno de las corales en la sinapsis nerviosa.',
+                    tutor: 'Este veneno bloquea la comunicación entre el nervio y el músculo.',
+                    explanation: 'Este veneno <strong>neurotóxico</strong> inhibe la <strong>acetilcolina</strong>, provocando una <strong>parálisis</strong> motora y respiratoria de evolución rápida.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['neurotoxic', 'acetilcolin', 'paralisis', 'venen', 'inhib', 'provocand', 'motor', 'respiratori', 'evoluc', 'rapid'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Errores en Primeros Auxilios',
+                    title: 'Mitos sobre Mordeduras',
+                    instruction: 'Marca las acciones que NO deben realizarse ante una mordedura de serpiente.',
+                    items: [
+                        { text: 'Realizar cortes o incisiones en el sitio de la herida.', color: 'red' },
+                        { text: 'Succionar el veneno con la boca.', color: 'red' },
+                        { text: 'Aplicar abundante agua limpia y jabón.', color: 'green' },
+                        { text: 'Aplicar hielo directo sobre la mordedura.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Evita métodos tradicionales que aumentan el daño tisular o el riesgo de infección.',
+                    explanation: 'No se deben hacer <strong>cortes</strong>, <strong>succionar</strong> ni aplicar <strong>hielo</strong>, pues agravan la lesión del paciente.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Riesgos del Frío',
+                    title: 'Ceguera por Nieve',
+                    instruction: 'Explica por qué la queratitis ultravioleta solar se considera una lesión "traicionera".',
+                    tutor: 'Considera el tiempo que transcurre entre el daño y la aparición del dolor.',
+                    explanation: 'Tras la <strong>exposición</strong>, los <strong>síntomas</strong> de dolor y lagrimeo tardan varias <strong>horas</strong> en hacerse evidentes.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['exposic', 'sintom', 'hor', 'tras', 'dolor', 'lagrim', 'tard', 'vari', 'evident', 'ceguer'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                }
+            ],
+            escenarios: [
+                {
+                    type: 'text',
+                    badge: 'Valoración en Escena',
+                    title: 'Sospecha de Intoxicación',
+                    instruction: 'Describe tres hallazgos que harían sospechar que un paciente se encuentra intoxicado.',
+                    tutor: 'Considera cambios de conciencia sin causa clara y olores inusuales.',
+                    explanation: 'Se debe sospechar intoxicación ante una <strong>alteración</strong> de conciencia de causa <strong>súbita</strong> o un <strong>aliento</strong> sospechoso.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['alterac', 'subit', 'alient', 'deb', 'sospech', 'intoxicac', 'ant', 'concienci', 'caus', 'sospechos'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Emergencia Alérgica',
+                    title: 'Caso de Anafilaxia por Insectos',
+                    instruction: 'Ante un paciente picado por abejas, marca los signos de una reacción sistémica grave.',
+                    items: [
+                        { text: 'Presencia de estridor o sibilancias al respirar.', color: 'green' },
+                        { text: 'Hinchazón leve solo en el sitio de la picadura.', color: 'red' },
+                        { text: 'Edema en boca, cara y cuello.', color: 'green' },
+                        { text: 'Piel pálida, fría y húmeda con debilidad.', color: 'green' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Identifica los signos de compromiso de vía aérea y estado de shock inminente.',
+                    explanation: 'El <strong>estridor</strong>, el <strong>edema</strong> facial y los signos de <strong>shock</strong> confirman una reacción anafiláctica severa.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Caso de Frío Prolongado',
+                    title: 'Identificación de Pie de Trinchera',
+                    instruction: 'Describe la apariencia de las extremidades inferiores en un escenario de inmersión de pie.',
+                    tutor: 'Piensa en pacientes sin hogar o militares expuestos a humedad constante.',
+                    explanation: 'El tejido aparece <strong>macerado</strong> y <strong>anestesiado</strong>, presentando ausencia de <strong>pulsos</strong> antes del recalentamiento.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['macerad', 'anestesiad', 'puls', 'tejid', 'aparec', 'presentand', 'ausenci', 'ant', 'recalentamient', 'pie'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Emergencia Ofídica',
+                    title: 'Signos del Accidente Crotálico',
+                    instruction: 'Selecciona las manifestaciones clínicas que esperas encontrar en una víctima de mordedura de cascabel.',
+                    items: [
+                        { text: 'Visión doble (diplopía)', correct: true },
+                        { text: 'Orina oscura (hemoglobinuria)', correct: true },
+                        { text: 'Parálisis muscular', correct: true },
+                        { text: 'Edema local masivo e inmediato', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'A diferencia de la yarará, el daño local es mínimo pero el sistémico es severo.',
+                    explanation: 'La <strong>diplopía</strong>, la <strong>parálisis</strong> y la <strong>hemoglobinuria</strong> son pilares del diagnóstico en accidentes por cascabel.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Montañismo',
+                    title: 'Escenario de Soroche',
+                    instruction: 'Identifica los síntomas más comunes de la enfermedad aguda de montaña (EAM).',
+                    tutor: 'Son alteraciones funcionales que aparecen tras ascensos rápidos.',
+                    explanation: 'El paciente con <strong>soroche</strong> presenta típicamente <strong>cefalea</strong>, <strong>náuseas</strong> e <strong>insomnio</strong> debido a la falta de oxígeno.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['cefale', 'nause', 'insomni', 'pacient', 'soroch', 'present', 'tipicament', 'deb', 'falt', 'oxigen'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Identificación de Corales',
+                    title: 'Coral Verdadera vs Falsa',
+                    instruction: 'Marca las características que confirman la presencia de una Micrurus (coral verdadera).',
+                    items: [
+                        { text: 'Los anillos de colores rodean completamente el vientre.', color: 'green' },
+                        { text: 'Presenta solo anillos incompletos en el lomo.', color: 'red' },
+                        { text: 'Posee colmillos cortos en la parte anterior de la boca.', color: 'green' },
+                        { text: 'El vientre es siempre de color blanquecino liso.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Observa si el patrón de colores es continuo en toda la circunferencia del cuerpo.',
+                    explanation: 'La <strong>coral</strong> verdadera tiene <strong>anillos</strong> que rodean todo el <strong>vientre</strong>, a diferencia de la falsa.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Patología por Calor',
+                    title: 'Golpe de Calor Clásico',
+                    instruction: 'Describe el perfil típico de un paciente que sufre insolación o golpe de calor clásico.',
+                    tutor: 'Ocurre tras varios días de exposición a olas de calor ambientales.',
+                    explanation: 'El cuadro afecta mayormente a <strong>ancianos</strong>, presentándose con piel <strong>seca</strong> y un alto grado de <strong>deshidratación</strong>.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['ancian', 'sec', 'deshidratac', 'cuadr', 'afect', 'mayorment', 'presentand', 'piel', 'alt', 'grad'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Intoxicación Agrícola',
+                    title: 'Síntomas Muscarínicos',
+                    instruction: 'Marca los efectos que produce la intoxicación por organofosforados sobre receptores muscarínicos.',
+                    items: [
+                        { text: 'Miosis y visión borrosa', correct: true },
+                        { text: 'Sialorrea y vómito', correct: true },
+                        { text: 'Diarrea', correct: true },
+                        { text: 'Midriasis y piel seca', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Estas sustancias provocan una hipersecreción generalizada en el organismo.',
+                    explanation: 'La <strong>miosis</strong>, la <strong>sialorrea</strong> y la <strong>diarrea</strong> son manifestaciones clave del toxíndrome por organofosforados.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Arácnidos en el Hogar',
+                    title: 'Hábitat de Loxosceles',
+                    instruction: 'Menciona los lugares dentro de la vivienda donde es más frecuente encontrar a la "araña de los cuadros".',
+                    tutor: 'Son arañas solitarias y tímidas que buscan sitios sin movimiento.',
+                    explanation: 'Se refugian habitualmente detrás de <strong>cuadros</strong>, <strong>espejos</strong> o debajo de <strong>muebles</strong> sin uso frecuente.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['cuadr', 'espej', 'muebl', 'refugi', 'habitualment', 'detras', 'debaj', 'sin', 'us', 'frecuent'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Respuesta al Frío',
+                    title: 'Cuadro de Urticaria por Frío',
+                    instruction: 'Evalúa las afirmaciones sobre la reacción alérgica al frío extremo.',
+                    items: [
+                        { text: 'Se caracteriza por el inicio rápido de ronchas e hinchazón.', color: 'green' },
+                        { text: 'La inmersión en agua fría puede causar muerte por anafilaxis.', color: 'green' },
+                        { text: 'Los síntomas aparecen siempre después de 24 horas.', color: 'red' },
+                        { text: 'Solo afecta a personas que viven en los polos.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'La liberación local de histamina es la responsable de esta condición.',
+                    explanation: 'La <strong>urticaria</strong> genera <strong>ronchas</strong> rápidas y riesgo de <strong>anafilaxis</strong> ante la inmersión en agua fría.'
+                }
+            ],
+            practica: [
+                {
+                    type: 'checklist',
+                    badge: 'Atención Inicial',
+                    title: 'Pasos ante el Intoxicado',
+                    instruction: 'Identifica las acciones prioritarias que debe realizar el socorrista al llegar a la escena.',
+                    items: [
+                        { text: 'Llevar a las víctimas a lugar seguro', correct: true },
+                        { text: 'Prepararse contra la contaminación', correct: true },
+                        { text: 'Estabilización hemodinámica', correct: true },
+                        { text: 'Administrar jarabe de ipecacuana', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'La seguridad del auxiliador es la primera regla antes de intervenir.',
+                    explanation: 'El socorrista debe garantizar la <strong>seguridad</strong>, evitar la <strong>contaminación</strong> y lograr la <strong>estabilización</strong> del paciente.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Descontaminación Dérmica',
+                    title: 'Lavado de la Piel',
+                    instruction: 'Indica el procedimiento correcto para tratar una exposición dérmica a tóxicos liposolubles.',
+                    tutor: 'No olvides la protección del personal que realiza la limpieza.',
+                    explanation: 'Se debe retirar la <strong>ropa</strong>, lavar con agua y <strong>jabón</strong>, protegiéndose siempre con <strong>guantes</strong>.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['rop', 'jabon', 'guant', 'deb', 'retirar', 'lav', 'agu', 'protegiend', 'siempr', 'descontaminac'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: 'Terapia Específica',
+                    title: 'Antiveneno Bothrópico',
+                    instruction: 'Completar el procedimiento de administración de suero para accidentes por yarará.<br><br>El antiveneno se diluye en 200cc de ___ y debe pasarse por vía ___ en menos de ___ minutos.',
+                    blanks: ['fisiológico', 'intravenosa', '20'],
+                    tutor: 'La administración debe ser precoz y en una sola sesión.',
+                    explanation: 'La vía <strong>intravenosa</strong> con suero en <strong>fisiológico</strong> garantiza la neutralización rápida del <strong>veneno</strong>.'
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Manejo de Hipertermia',
+                    title: 'Enfriamiento en Golpe de Calor',
+                    instruction: 'Indica la conducta correcta para descender la temperatura central.',
+                    items: [
+                        { text: 'Iniciar enfriamiento inmediato incluso antes de quitar la ropa.', color: 'green' },
+                        { text: 'Detener el enfriamiento activo cuando la temperatura baje a 39°C.', color: 'green' },
+                        { text: 'El uso de antipiréticos (aspirina) es el tratamiento de elección.', color: 'red' },
+                        { text: 'Humedecer al paciente y ventilarlo es una técnica efectiva.', color: 'green' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Prioriza métodos físicos de disipación de calor por evaporación y convección.',
+                    explanation: 'Se debe <strong>humedecer</strong>, ventilar y detener el <strong>enfriamiento</strong> al alcanzar los <strong>39°C</strong> centrales.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Técnica de Autoinflación',
+                    title: 'El Método de Valsalva',
+                    instruction: 'Describe los pasos para realizar correctamente la maniobra de Valsalva en barotitis.',
+                    tutor: 'Sirve para ecualizar presiones en el oído medio durante el buceo o vuelo.',
+                    explanation: 'El paciente ocluye la <strong>nariz</strong> y <strong>exhala</strong> hasta que los oídos produzcan un <strong>estallido</strong> liberador.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['nariz', 'exhal', 'estallid', 'pacient', 'oclu', 'hast', 'oid', 'produc', 'liberador', 'valsalv'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Manejo de Ofidismo',
+                    title: 'Primeros Auxilios de Campo',
+                    instruction: 'Marca las acciones recomendadas mientras se traslada a una víctima de mordedura.',
+                    items: [
+                        { text: 'Inmovilizar con una férula', correct: true },
+                        { text: 'Hidratar por vía oral o IV', correct: true },
+                        { text: 'Mantener la herida por debajo del nivel del corazón', correct: true },
+                        { text: 'Mantener el miembro afectado elevado', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'El reposo y la inmovilización reducen la propagación del veneno.',
+                    explanation: 'Se debe <strong>inmovilizar</strong>, hidratar y mantener la <strong>herida</strong> baja para retardar la absorción del <strong>veneno</strong>.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Soporte en Anafilaxia',
+                    title: 'Uso de Adrenalina',
+                    instruction: 'Menciona la dosis y vía de administración de rescate para una reacción alérgica severa.',
+                    tutor: 'Es el tratamiento imperioso ante el edema de glotis o shock.',
+                    explanation: 'La <strong>adrenalina</strong> intramuscular en el <strong>muslo</strong> es el tratamiento de <strong>rescate</strong> vital en anafilaxia.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['adrenalin', 'musl', 'rescat', 'intramuscular', 'es', 'tratamient', 'vital', 'anafilaxi', 'dos', 'vi'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Cuidados por Congelamiento',
+                    title: 'Recalentamiento de Campo',
+                    instruction: 'Selecciona las normas correctas para tratar tejidos congelados (frostbite).',
+                    items: [
+                        { text: 'Frotar o masajear el área para estimular la circulación.', color: 'red' },
+                        { text: 'Sumergir en baño de agua a 37-39°C si el transporte es largo.', color: 'green' },
+                        { text: 'No iniciar recalentamiento si hay riesgo de recongelamiento.', color: 'green' },
+                        { text: 'Utilizar nieve para enfriar la zona antes de calentar.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'El frotamiento causa daño celular adicional en tejidos con cristales de hielo.',
+                    explanation: 'Nunca se debe <strong>frotar</strong> la zona; el <strong>baño</strong> de agua es útil solo si no hay riesgo de <strong>recongelamiento</strong>.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Antídoto en Neurotoxicidad',
+                    title: 'Prueba de Neostigmina',
+                    instruction: 'Explica en qué consiste la prueba para revertir la sintomatología respiratoria en corales.',
+                    tutor: 'La administración debe ir precedida de un fármaco para evitar bradicardia.',
+                    explanation: 'Se aplica <strong>neostigmina</strong> previa <strong>atropina</strong>, evaluando la <strong>mejoría</strong> del cuadro neurotóxico en diez minutos.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['neostigmin', 'atropin', 'mejoroid', 'mejor', 'aplic', 'previ', 'evaluand', 'cuadr', 'neurotoxic', 'minut'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Prevención Ambiental',
+                    title: 'Aclimatación y Aptitud',
+                    instruction: 'Identifica los factores que incrementan la tolerancia al calor',
+                    items: [
+                        { text: 'Exposición diaria de 1 a 2 horas', correct: true },
+                        { text: 'Aumento de aptitud aeróbica', correct: true },
+                        { text: 'Hidratación adaptada a la sed', correct: true },
+                        { text: 'Consumo de alcohol previo', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Se requieren al menos 8 a 14 días para inducir cambios fisiológicos.',
+                    explanation: 'La <strong>aclimatación</strong>, la <strong>aptitud</strong> física y una buena <strong>hidratación</strong> previenen enfermedades por calor extremo.'
+                }
+            ]
+        };
+
+        let currentModule = '';
+        let currentIndex = 0;
+        let attemptCount = 0;
+        let lastAudioModule = null;
+
+        // ===== MAPEO DE MÓDULOS A AUDIOS =====
+        const moduloAudioMap = {
+            'sintesis': 'mensaje1',
+            'analisis': 'mensaje2',
+            'escenarios': 'mensaje3',
+            'practica': 'mensaje4'
+        };
+
+        function startModule(id) {
+            playSound('click');
+            currentModule = id;
+            currentIndex = 0;
+            attemptCount = 0;
+            lastAudioModule = id;
+
+            // Reproducir el audio del módulo correspondiente
+            const audioKey = moduloAudioMap[id];
+            if (audioKey) {
+                playAudio(audioKey);
+            }
+
+            document.getElementById('selectionScreen').style.display = 'none';
+            document.getElementById('activityScreen').classList.add('active');
+
+            setTimeout(loadActivity, 300);
+        }
+
+        function loadActivity() {
+            attemptCount = 0;
+
+            if (currentIndex >= modules[currentModule].length) {
+                // Reproducir "lolograste.mp3" al terminar TODAS las preguntas
+                playAudio('lolograste');
+                playSound('success');
+                alert('¡Excelente! Completaste este bloque de repaso.');
+                setTimeout(() => {
+                    location.reload();
+                }, 2000);
+                return;
+            }
+
+            const data = modules[currentModule][currentIndex];
+            const container = document.getElementById('activityContainer');
+
+            const msg = `Pregunta ${currentIndex + 1} de ${modules[currentModule].length}: ${data.tutor}`;
+            document.getElementById('tutorMessage').innerText = msg;
+
+            let html = `<span class="act-badge">${data.badge}</span>
+                        <h2 class="act-title">${data.title}</h2>
+                        <p class="act-instruction">${data.instruction}</p>`;
+
+            if (data.type === 'text') {
+                html += `<textarea id="txtInput" class="student-input" placeholder="Escribe tu respuesta con tus palabras..."></textarea>`;
+            } else if (data.type === 'blanks') {
+                html += `<div style="font-size:1.2rem; line-height:2.5;">`;
+                data.blanks.forEach((b, i) => {
+                    html += `${i + 1}. <input type="text" class="fill-input" data-ans="${b}"> <br>`;
+                });
+                html += `</div>`;
+            } else if (data.type === 'traffic') {
+                trafficAns = {};
+                data.items.forEach((item, i) => {
+                    html += `<div class="traffic-row" id="row-${i}">
+                                <span>${item.text}</span>
+                                <div style="display:flex; gap:10px;">
+                                    <div class="traffic-btn bg-green" onclick="selTraffic(${i}, 'green')"></div>
+                                    <div class="traffic-btn bg-yellow" onclick="selTraffic(${i}, 'yellow')"></div>
+                                    <div class="traffic-btn bg-red" onclick="selTraffic(${i}, 'red')"></div>
+                                </div>
+                            </div>`;
+                });
+            } else if (data.type === 'checklist') {
+                data.items.forEach((item) => {
+                    html += `<div class="checklist-item" onclick="toggleCheck(this)" data-correct="${item.correct}">
+                                <div class="check-box"></div>
+                                <span>${item.text}</span>
+                            </div>`;
+                });
+            }
+
+            html += `<div id="feedback" class="feedback-area"></div>
+                     <button id="btnCheck" class="btn-action" onclick="validate()">Verificar respuesta</button>
+                     <button class="btn-action btn-back" onclick="location.reload()">Salir al menú</button>`;
+
+            container.innerHTML = html;
+            wireUiSounds();
+        }
+
+        let trafficAns = {};
+
+        function selTraffic(idx, color) {
+            trafficAns[idx] = color;
+            const row = document.getElementById(`row-${idx}`);
+            row.querySelectorAll('.traffic-btn').forEach(b => b.classList.remove('active'));
+            row.querySelector(`.bg-${color}`).classList.add('active');
+            playSound('click');
+        }
+
+        function toggleCheck(el) {
+            el.classList.toggle('selected');
+            el.querySelector('.check-box').innerText = el.classList.contains('selected') ? '✓' : '';
+
+            if (el.classList.contains('selected')) {
+                el.style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.background = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.color = 'white';
+            } else {
+                el.style.borderColor = 'transparent';
+                el.querySelector('.check-box').style.background = 'transparent';
+                el.querySelector('.check-box').style.borderColor = '#ccc';
+            }
+
+            playSound('click');
+        }
+
+        function validate() {
+            const data = modules[currentModule][currentIndex];
+            const feedback = document.getElementById('feedback');
+            let isCorrect = false;
+
+            if (data.type === 'text') {
+                const val = document.getElementById('txtInput').value;
+                isCorrect = data.validation(val);
+            } else if (data.type === 'blanks') {
+                const inputs = document.querySelectorAll('.fill-input');
+                let hits = 0;
+                let usedAnswers = [];
+                inputs.forEach(inp => {
+                    const v = normalizar(inp.value.trim());
+                    if (v.length > 0) {
+                        if (data.anyOrder) {
+                            const matchedIdx = data.blanks.findIndex((ans, idx) => {
+                                if (usedAnswers.includes(idx)) return false;
+                                const normAns = normalizar(ans.trim());
+                                return (normAns === v || (v.length > 1 && normAns.startsWith(v.slice(0, Math.max(2, Math.min(v.length, normAns.length))))));
+                            });
+                            if (matchedIdx !== -1) {
+                                hits++;
+                                usedAnswers.push(matchedIdx);
+                            }
+                        } else {
+                            const ans = normalizar(inp.dataset.ans.trim());
+                            if (ans === v || (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length)))))) {
+                                hits++;
+                            }
+                        }
+                    }
+                });
+                isCorrect = (hits === data.blanks.length);
+            } else if (data.type === 'traffic') {
+                let hits = 0;
+                data.items.forEach((item, i) => { if (trafficAns[i] === item.color) hits++; });
+                isCorrect = (hits === data.items.length);
+            } else if (data.type === 'checklist') {
+                let correct = true;
+                document.querySelectorAll('.checklist-item').forEach(item => {
+                    const sel = item.classList.contains('selected');
+                    const should = item.dataset.correct === 'true';
+                    if (sel !== should) correct = false;
+                });
+                isCorrect = correct;
+            }
+
+            feedback.style.display = 'block';
+
+            if (isCorrect) {
+                playAudio('correcto');
+                playSound('success');
+                feedback.className = 'feedback-area feedback-success';
+                feedback.innerHTML = `<strong>¡Muy bien!</strong><br>${data.explanation}`;
+                document.getElementById('btnCheck').innerText = 'Siguiente pregunta →';
+                document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+            } else {
+                attemptCount++;
+
+                if (attemptCount < 2) {
+                    playAudio('error1');
+                    feedback.className = 'feedback-area feedback-retry';
+                    feedback.innerHTML = `<strong>Buen intento.</strong> Revisa tu respuesta. Pista: ${data.tutor}`;
+                } else {
+                    playAudio('error2');
+                    feedback.className = 'feedback-area feedback-fail';
+                    feedback.innerHTML = `<strong>Sigamos adelante para aprender juntos:</strong><br>${data.explanation}`;
+                    document.getElementById('btnCheck').innerText = 'Entendido, continuar →';
+                    document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+                }
+            }
+        }
+
+        function replayTutorMessage() {
+            if (lastAudioModule) {
+                const audioKey = moduloAudioMap[lastAudioModule];
+                if (audioKey) {
+                    playAudio(audioKey);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
